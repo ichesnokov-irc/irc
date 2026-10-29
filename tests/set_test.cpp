@@ -8,14 +8,14 @@
 #include <catch2/matchers/catch_matchers_vector.hpp>
 #include <catch2/matchers/catch_matchers_range_equals.hpp>
 
-#include "basic_set_test_types.hpp"
+#include "set_test_types.hpp"
 #include "helpers.hpp"
 
 #include <vector>
 #include <set>
 
 TEMPLATE_LIST_TEST_CASE(
-    "Testing irc::basic_set",
+    "Testing irc::set",
     "[template]",
     BasicSetTestTypes
 ) {

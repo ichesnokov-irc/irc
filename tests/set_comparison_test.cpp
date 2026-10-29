@@ -5,7 +5,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_template_test_macros.hpp>
 
-#include "basic_set_test_types.hpp"
+#include "set_test_types.hpp"
 #include "comparison_test_types.hpp"
 
 namespace {
@@ -298,7 +298,7 @@ namespace {
 }
 
 TEMPLATE_LIST_TEST_CASE(
-    "Testing irc::basic_set transparency-aware methods",
+    "Testing irc::set transparency-aware methods",
     "[template]",
     BasicSetTestTypes
 ) {
