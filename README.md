@@ -1,5 +1,7 @@
 # Integer Range Containers (irc)
 
+** UNDER DEVELOPMENT **
+
 **Integer Range Containers (irc)** is a lightweight, portable C++20 header-only zero-dependency library providing high-performance, drop-in replacements for standard containers when working with fixed integer ranges and `enum class` keys. The primary goal is significantly better performance and a vastly reduced memory footprint.
 
 Powered by the `<bit>` header and modern compiler intrinsics, it fuses the APIs of `std::set`, `std::unordered_set`, and `std::bitset` into a single, compile-time ready, CPU-cache-friendly structure.
@@ -28,7 +30,7 @@ The `irc` library is currently undergoing active evaluation and development. Wor
 | **Lookup / Insertion** | O(log N) | O(1) (amortized) | O(1) | **O(1) (strict constant)** |
 | **Heap Allocation** | Yes (per node) | Yes (on buckets) | No (stack) | **No (always stack-allocated)** |
 | **Iterators Support** | Yes | Yes | No | **Yes (Bidirectional)** |
-| **constexpr Support**| Partial (C++20) | No | Partial | **Full (constexpr everywhere)** |
+| **constexpr Support**| Partial (C++20) | No | Partial | **Full (constexpr eachwhere)** |
 
 ---
 
@@ -94,7 +96,7 @@ int main() {
     auto intersection = set_a & set_b; // Contains only {3}
     
     // High-performance element traversal via internal loop
-    intersection.for_every<1>([](int val) {
+    intersection.for_each<1>([](int val) {
         std::cout << "Intersection element: " << val << "\n";
     });
 
@@ -266,28 +268,28 @@ Instead of sequentially iterating and manually evaluating matches, you can insta
 - `is_subset_of(const basic_set& superset)`: Returns `true` if the current set is a subset of the specified superset.
 - `is_proper_subset_of(const basic_set& superset)`: Returns `true` if it is a strict subset (the current set is a subset and is not equal to the superset).
 
-### 2. High-Speed Internal Loop Drivers (`for_every` / `rfor_every`)
+### 2. High-Speed Internal Loop Drivers (`for_each` / `rfor_each`)
 When performance is paramount, bypass standard iterators entirely. These internal traversal loops allow the compiler to generate heavily optimized block bit-scans and unroll execution loops:
 ```cpp
 const irc::set<1, 5> my_set {2, 4}; // Bits: 0 1 0 1 0
 auto print = [](int val) { std::cout << val << " "; };
 
 // 1. Template variants <1> (Fast scan over active elements)
-my_set.for_every<1>(print);  // Prints: 2 4 
-my_set.rfor_every<1>(print); // Prints: 4 2 
+my_set.for_each<1>(print);  // Prints: 2 4 
+my_set.rfor_each<1>(print); // Prints: 4 2 
 
 // 2. Template variants <0> (Fast scan over empty slots)
-my_set.for_every<0>(print);  // Prints: 1 3 5 
-my_set.rfor_every<0>(print); // Prints: 5 3 1 
+my_set.for_each<0>(print);  // Prints: 1 3 5 
+my_set.rfor_each<0>(print); // Prints: 5 3 1 
 
 // 3. Binary variants (using proxy references)
 auto sweep = [](int val, auto bit) { 
     if (bit) { std::cout << val << "+ "; } else { std::cout << val << "- "; }; 
 };
-my_set.for_every(sweep);  // Prints: 1- 2+ 3- 4+ 5-
-my_set.rfor_every(sweep); // Prints: 5- 4+ 3- 2+ 1-
+my_set.for_each(sweep);  // Prints: 1- 2+ 3- 4+ 5-
+my_set.rfor_each(sweep); // Prints: 5- 4+ 3- 2+ 1-
 ```
-The Traversal Concepts: The for_every<1> and for_every<0> versions skip storage blocks entirely using processor-native bit manipulation scans. Conversely, the binary callback variants iterate through every possible value to grant you an interactive proxy reference interface (const_reference).
+The Traversal Concepts: The for_each<1> and for_each<0> versions skip storage blocks entirely using processor-native bit manipulation scans. Conversely, the binary callback variants iterate through each possible value to grant you an interactive proxy reference interface (const_reference).
 
 ### 3. Block Range Assignments and Predicates (`fill` / `flip` / `flip_if`)
 - `fill<bool_value>(from, to)`,`flip(from, to)`: Instantly sets, clears, or flips an entire contiguous sub-interval of elements using a bitwise mask block, bypassing sequential `insert`/`erase` loops.
@@ -309,7 +311,7 @@ s.flip_if<0>([](int val) { return val == 4; });     // Checks empty spaces (0) o
 
 // 4. flip_if(binary_predicate) overload (Full range sweep)
 s.flip_if([](int val, auto bit) {
-    return !bit && val > 8; // Evaluates every index with its proxy-bit reference -> Adds {9, 10}
+    return !bit && val > 8; // Evaluates each index with its proxy-bit reference -> Adds {9, 10}
 });
 // Final Set: {2, 4, 9, 10}
 ```

@@ -4,10 +4,10 @@
 
 #pragma once
 
+#include "helpers.hpp"
+
 #include <tuple>
 #include <type_traits>
-#include <limits>
-#include <optional>
 
 template <typename _Ty>
 struct TransparentlyComparable {
@@ -39,15 +39,6 @@ struct TransparentlyIncomparable {
 	}
 };
 
-template <typename KS, typename K>
-consteval std::optional<KS> _TryGreater(K k) noexcept {
-	if (k < std::numeric_limits<K>::max()) {
-		return KS(static_cast<K>(k + 1ll));
-	} else {
-		return std::nullopt;
-	}
-}
-
 template <typename _Ty, auto _Value, bool _ShouldExist, bool _LessThanAll>
 struct ComparisonPreset {
 	using Type = _Ty;
@@ -65,15 +56,20 @@ struct ComparisonPreset {
 
 template <typename _Ty, _Ty _Rfirst, _Ty _Rmid, _Ty _Rlast>
 using ComparisonPresets = std::tuple<
-	  ComparisonPreset<TransparentlyComparable<_Ty>, _Rfirst, true, false>
-	, ComparisonPreset<TransparentlyComparable<_Ty>, _Rmid, true, false>
-	, ComparisonPreset<TransparentlyComparable<_Ty>, _Rlast, true, false>
+	  ComparisonPreset<_Ty, _Rfirst, true, false>
+	, ComparisonPreset<_Ty, _Rmid, true, false>
+	, ComparisonPreset<_Ty, _Rlast, true, false>
 	, ComparisonPreset<long long, _Rfirst, true, false>
 	, ComparisonPreset<long long, _Rmid, true, false>
 	, ComparisonPreset<long long, _Rlast, true, false>
 	, ComparisonPreset<long long, std::numeric_limits<long long>::min(), false, true>
+	, ComparisonPreset<char, std::numeric_limits<char>::max(), false, false>
+	, ComparisonPreset<short, std::numeric_limits<short>::min(), false, true>
 	, ComparisonPreset<long long, std::numeric_limits<long long>::max(), false, false>
 	, ComparisonPreset<unsigned long long, std::numeric_limits<unsigned long long>::max(), false, false>
+	, ComparisonPreset<TransparentlyComparable<_Ty>, _Rfirst, true, false>
+	, ComparisonPreset<TransparentlyComparable<_Ty>, _Rmid, true, false>
+	, ComparisonPreset<TransparentlyComparable<_Ty>, _Rlast, true, false>
 	, ComparisonPreset<TransparentlyIncomparable<true>, _Ty{}, false, true>
 	, ComparisonPreset<TransparentlyIncomparable<false>, _Ty{}, false, false>
 >;

@@ -19,18 +19,20 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\include\irc\basic_set.hpp" />
-    <ClInclude Include="..\include\irc\bitset.hpp" />
-    <ClInclude Include="..\include\irc\detail\common_detail.hpp" />
-    <ClInclude Include="..\include\irc\detail\enum_set_detail.hpp" />
-    <ClInclude Include="..\include\irc\detail\iota.hpp" />
-    <ClInclude Include="..\include\irc\detail\set_detail.hpp" />
-    <ClInclude Include="..\include\irc\enum_set.hpp" />
-    <ClInclude Include="..\include\irc\irc.hpp" />
-    <ClInclude Include="..\include\irc\max_set.hpp" />
+    <ClInclude Include="..\include\irc\auto_range.hpp" />
     <ClInclude Include="..\include\irc\set.hpp" />
-    <ClInclude Include="..\tests\basic_set_test_types.hpp" />
-    <ClInclude Include="..\tests\transparency_test_types.hpp" />
+    <ClInclude Include="..\include\irc\bitset.hpp" />
+    <ClInclude Include="..\include\irc\detail\bitset_base.hpp" />
+    <ClInclude Include="..\include\irc\detail\detail.hpp" />
+    <ClInclude Include="..\include\irc\detail\enum_range_detail.hpp" />
+    <ClInclude Include="..\include\irc\detail\iota.hpp" />
+    <ClInclude Include="..\include\irc\detail\auto_range_detail.hpp" />
+    <ClInclude Include="..\include\irc\enum_range.hpp" />
+    <ClInclude Include="..\include\irc\forward.hpp" />
+    <ClInclude Include="..\include\irc\irc.hpp" />
+    <ClInclude Include="..\tests\set_test_types.hpp" />
+    <ClInclude Include="..\tests\comparison_test_types.hpp" />
+    <ClInclude Include="..\tests\helpers.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\LICENSE" />
@@ -39,9 +41,9 @@
     <None Include=".runsettings" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\tests\basic_set_transparency_test.cpp" />
+    <ClCompile Include="..\tests\set_comparison_test.cpp" />
     <ClCompile Include="..\tests\main.cpp" />
-    <ClCompile Include="..\tests\basic_set_test.cpp" />
+    <ClCompile Include="..\tests\set_test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\CMakeLists.txt" />
